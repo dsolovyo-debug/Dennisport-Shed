@@ -391,7 +391,7 @@
 
     vp.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.selected-bar')) return;
-      vp.setPointerCapture(e.pointerId);
+      try { vp.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
       state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
       // Two-finger pinch zoom always works in any mode
