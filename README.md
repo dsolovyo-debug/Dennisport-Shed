@@ -21,7 +21,7 @@ Live site (GitHub Pages): https://dsolovyo-debug.github.io/Dennisport-Shed/
 - **Removing a note:** the person who wrote it can delete it from the same phone or computer. That only sets Status to `Deleted`; the row stays in the Sheet. Nobody else can delete it from the site.
 - Column **O (Device key)** is a scrambled ID of the device that wrote the note. It is what lets only the author delete it. Leave it alone.
 - If the connection drops, notes wait on the device ("Sending…") and go out automatically when it's back.
-- With no `WEBHOOK_URL` set, the site still works but notes stay on that one device ("Saved on this device only").
+- With no `WEBHOOK_URL` set, the site still works but notes stay on that one device ("Saved on this device only"). Once the URL is set, those notes are sent automatically the next time that person opens the page.
 
 ## Setting up the Google Sheet connection (one time, about 3 minutes)
 
@@ -30,6 +30,8 @@ Live site (GitHub Pages): https://dsolovyo-debug.github.io/Dennisport-Shed/
 3. **Deploy → New deployment → Web app**: Execute as **Me**, Who has access **Anyone** → **Deploy**.
 4. Google will warn that it "hasn't verified this app" — that is normal for your own script. **Advanced → Go to … (unsafe) → Allow.** The script is marked `@OnlyCurrentDoc`, so it can only touch this one Sheet.
 5. Copy the web app URL (ends in `/exec`) into `WEBHOOK_URL` in `config.js` and push.
+
+**After changing `config.js`, `app.js` or `styles.css`:** bump the `?v=` date in the three tags in `index.html` so returning visitors get the new files (GitHub Pages lets browsers keep old copies for about 10 minutes).
 
 **Changing the script later:** use **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. That keeps the same URL. A "New deployment" makes a new URL and the site would stop sending until `config.js` is updated.
 

@@ -686,6 +686,7 @@
     state.draftMarkup = null;
     $('commentInput').value = '';
     if (activeWebhookUrl()) state.outbox.push({ op: 'add', id: id, item: newItem });
+    else newItem.localOnly = true; // sent later if the review log gets connected
     saveLocalComments();
     saveOutbox();
     rerenderAll();
@@ -954,6 +955,18 @@
       const saved = JSON.parse(safeStorageGet(STORAGE_COMMENTS_KEY, '[]'));
       if (Array.isArray(saved)) state.comments = saved;
     } catch (e) {}
+    // Notes written before the review log was connected: queue them now.
+    if (activeWebhookUrl()) {
+      let queued = 0;
+      state.comments.forEach((c) => {
+        if (!c.localOnly) return;
+        delete c.localOnly;
+        if (!state.mine.has(c.id) || state.outbox.some((o) => o.id === c.id)) return;
+        state.outbox.push({ op: 'add', id: c.id, item: Object.assign({}, c) });
+        queued++;
+      });
+      if (queued) { saveOutbox(); saveLocalComments(); }
+    }
 
     const savedRev = safeStorageGet(STORAGE_REVIEWER_KEY, '');
     if (savedRev) setReviewer(savedRev);
