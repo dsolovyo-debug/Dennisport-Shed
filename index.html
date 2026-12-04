@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1e293b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232563eb%27/%3E%3Cpath d=%27M6 16 16 7l10 9v9H6z%27 fill=%27%23fff%27/%3E%3Crect x=%2713%27 y=%2718%27 width=%276%27 height=%277%27 fill=%27%232563eb%27/%3E%3C/svg%3E" />
+  <title>26 Edwards Rd Shed — Family Drawing Review</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <button class="btn btn-sm mobile-only" id="btnToggleSheets" aria-label="Sheets">Sheets</button>
+        <div class="brand-badge">REV B.1</div>
+        <div class="brand-text">
+          <div class="brand-title" id="appTitle">26 Edwards Rd Shed — Family Drawing Review</div>
+          <div class="brand-sub" id="appSubtitle">14' x 14' Shed-Dormer Loft Shed • 23 Sheets</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="sync-pill" id="btnSyncModal" title="Ledger connection & export">
+          <span class="sync-dot"></span>
+          <span id="syncLabel">Local Mode</span>
+        </button>
+        <button class="btn btn-sm" id="btnHelp" title="How to use this page"><span class="lbl-long">How to</span><span class="lbl-short">?</span></button>
+        <button class="btn btn-sm" id="btnRefresh" title="Get the latest notes and Dmitry's replies"><span class="lbl-long">Refresh</span><span class="lbl-short">&#8635;</span></button>
+        <button class="btn btn-primary btn-sm mobile-only" id="btnToggleComments">Notes (<span id="mobileNotesCount">0</span>)</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Sheet Navigator -->
+      <aside class="sheet-sidebar" id="sheetSidebar">
+        <div class="sidebar-header">
+          <span>Drawing Sheets (<span id="sheetTotalCount">23</span>)</span>
+          <button class="btn btn-sm mobile-only" id="btnCloseSheets">Done</button>
+        </div>
+        <div class="sheet-list" id="sheetList"></div>
+        <div class="sidebar-footer">
+          <div class="sidebar-footer-title">Print / download</div>
+          <a href="pdf/26_Edwards_Rd_Shed_Drawings_RevB1.pdf" target="_blank" rel="noopener">Full drawing set (PDF, 19 sheets)</a>
+          <a href="pdf/26_Edwards_Rd_Shed_Loft_Access_Options.pdf" target="_blank" rel="noopener">Loft access options (PDF, 4 sheets)</a>
+        </div>
+      </aside>
+
+      <!-- Center Blueprint Canvas -->
+      <main class="viewer-col">
+        <div class="toolbar">
+          <div class="tool-group">
+            <button class="btn btn-sm" id="btnPrevSheet" title="Previous sheet">Prev</button>
+            <span id="currentSheetBadge" style="font-size:13px;font-weight:800;color:#93c5fd;padding:0 4px;">G-001</span>
+            <button class="btn btn-sm" id="btnNextSheet" title="Next sheet">Next</button>
+          </div>
+
+          <div class="tool-group" role="toolbar" aria-label="Markup tools">
+            <button class="tool-btn active" data-mode="pan" id="toolPan">Move</button>
+            <button class="tool-btn tool-pin" data-mode="pin" id="toolPin">Pin #</button>
+            <button class="tool-btn tool-box" data-mode="box" id="toolBox">Draw Box</button>
+            <button class="tool-btn tool-hl" data-mode="highlight" id="toolHighlight">Highlight</button>
+          </div>
+
+          <div class="tool-group zoom-group">
+            <button class="btn btn-sm" id="btnZoomOut" title="Zoom out">-</button>
+            <span id="zoomPct" style="font-size:12px;font-weight:700;min-width:40px;text-align:center;color:#cbd5e1;">100%</span>
+            <button class="btn btn-sm" id="btnZoomIn" title="Zoom in">+</button>
+            <button class="btn btn-sm" id="btnZoomFit" title="Fit sheet to screen">Fit</button>
+          </div>
+        </div>
+
+        <div class="mode-hint">
+          <span id="modeHintText"><strong>Move Mode:</strong> Drag to pan, pinch or scroll to zoom. Switch to Pin, Box, or Highlight to mark up.</span>
+          <span id="sheetTitleHint" style="color:#cbd5e1;font-weight:600;"></span>
+        </div>
+
+        <div class="stage-viewport mode-pan" id="stageViewport">
+          <div class="stage-transform" id="stageTransform">
+            <div class="sheet-frame" id="sheetFrame">
+              <img class="sheet-img" id="sheetImg" alt="Blueprint sheet" />
+              <svg class="markup-svg" id="markupSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="selected-bar" id="selectedBar">
+            <span id="selectedBarLabel" style="font-weight:700;">Markup #1</span>
+            <button class="btn btn-danger btn-sm" id="btnDeleteSelected">Delete</button>
+            <button class="btn btn-sm" id="btnClearSelection">Close</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Voice & Comments Panel -->
+      <aside class="comments-panel" id="commentsPanel">
+        <div class="panel-tabs">
+          <button class="panel-tab active" id="tabSheetComments">This Sheet (<span id="tabSheetCount">0</span>)</button>
+          <button class="panel-tab" id="tabAllComments">All Sheets (<span id="tabAllCount">0</span>)</button>
+          <button class="btn btn-sm mobile-only" id="btnCloseComments" style="margin-bottom:6px;">Close</button>
+        </div>
+
+        <div class="composer">
+          <div class="composer-context">
+            <span id="composerTarget">General comment on G-001</span>
+            <button class="btn btn-sm" id="btnCancelDraft" style="display:none;padding:2px 7px;font-size:11px;">Cancel #</button>
+          </div>
+
+          <div class="pill-row" id="reviewerPills">
+            <span class="pill-label">Who:</span>
+            <button class="choice-pill" data-reviewer="Aunt">Aunt</button>
+            <button class="choice-pill" data-reviewer="Uncle">Uncle</button>
+            <button class="choice-pill" data-reviewer="Dmitry">Dmitry</button>
+            <input type="text" class="custom-name-input" id="customReviewerInput" placeholder="Other name..." />
+          </div>
+
+          <div class="pill-row" id="categoryPills">
+            <span class="pill-label">Tag:</span>
+            <button class="choice-pill cat-question active" data-cat="Question">Question</button>
+            <button class="choice-pill cat-change" data-cat="Change Request">Change</button>
+            <button class="choice-pill cat-good" data-cat="Looks Good">Looks Good</button>
+            <button class="choice-pill" data-cat="Note">Note</button>
+          </div>
+
+          <button class="mic-btn" id="btnMic" type="button">
+            <span id="micIcon">🎤</span>
+            <span id="micLabel">Tap to Speak Note</span>
+          </button>
+
+          <textarea class="comment-textarea" id="commentInput" placeholder="Speak with the button above or type your note, question, or change request here..."></textarea>
+
+          <div class="composer-actions">
+            <button class="btn btn-primary" id="btnSaveComment" type="button">Save note</button>
+            <button class="btn" id="btnClearText" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="comments-list" id="commentsList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Ledger Setup & Export Modal -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <h3>Review log connection</h3>
+      <p>Notes are sent to Dmitry's <strong>26 Edwards Rd Shed - Family Review Log</strong> Google Sheet. Notes that could not be sent yet are kept on this device and retried automatically.</p>
+      <p style="font-size:12px;"><a id="ledgerLink" href="#" target="_blank" rel="noopener" style="color:#93c5fd;">Open the review log</a> (Dmitry only)</p>
+      <label for="webhookUrlInput">Apps Script Web App URL</label>
+      <input type="text" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <p style="font-size:12px;color:#94a3b8;">Set once in <code>config.js</code> on GitHub, so every visitor connects automatically. This box is only for testing before that.</p>
+      <div class="modal-footer">
+        <button class="btn" id="btnExportJson">Export JSON</button>
+        <button class="btn" id="btnExportCsv">Export CSV</button>
+        <button class="btn" id="btnCloseModal">Cancel</button>
+        <button class="btn btn-primary" id="btnSaveWebhook">Save & Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome / how-to -->
+  <div class="modal-backdrop" id="welcomeModal">
+    <div class="modal welcome">
+      <h3>Welcome to the shed drawings review</h3>
+      <p>Look through the drawings and leave notes for Dmitry: questions, changes you'd like, or "looks good". He answers right here.</p>
+      <ol class="howto">
+        <li><strong>Pick a sheet</strong> from the list (on a phone: the <em>Sheets</em> button).</li>
+        <li><strong>Zoom and move</strong>: pinch or scroll to zoom, drag to move around.</li>
+        <li><strong>Mark a spot</strong>: tap <em>Pin #</em> and tap the drawing, or <em>Draw Box</em> / <em>Highlight</em> and drag.</li>
+        <li><strong>Say or type your note</strong> (the microphone button works in Chrome, Edge and Safari), then press <em>Save note</em>.</li>
+        <li><strong>Replies</strong> from Dmitry show in green under your note. Press <em>Refresh</em> to check.</li>
+      </ol>
+      <label>Who is reviewing on this device?</label>
+      <div class="pill-row" id="welcomeNames"></div>
+      <input type="text" id="welcomeOther" placeholder="Or type your name" maxlength="60" />
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btnWelcomeStart">Start reviewing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

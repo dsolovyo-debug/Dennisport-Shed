@@ -1,0 +1,209 @@
+[
+  {
+    "id": "G-001",
+    "title": "Cover, Sheet Index & Design Criteria",
+    "group": "General",
+    "rev": "Rev B.1",
+    "file": "sheets/g-001.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "G-002",
+    "title": "General Notes & Rev A to Rev B Changes",
+    "group": "General",
+    "rev": "Rev B.1",
+    "file": "sheets/g-002.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "A-101",
+    "title": "Site Plan & Zoning Height Check",
+    "group": "Architectural",
+    "rev": "Rev B.1",
+    "file": "sheets/a-101.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "A-201",
+    "title": "Floor Plan & Loft Plan",
+    "group": "Architectural",
+    "rev": "Rev B.1",
+    "file": "sheets/a-201.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "A-301",
+    "title": "Exterior Elevations",
+    "group": "Architectural",
+    "rev": "Rev B.1",
+    "file": "sheets/a-301.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "A-401",
+    "title": "Building Section & Eave Detail",
+    "group": "Architectural",
+    "rev": "Rev B.1",
+    "file": "sheets/a-401.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-101",
+    "title": "Foundation Plan & Slab Detail",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-101.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-201",
+    "title": "Front (West) Wall Framing",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-201.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-202",
+    "title": "Rear (East) Wall Framing",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-202.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-203",
+    "title": "Gable Wall Framing (Left & Right)",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-203.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-301",
+    "title": "Loft Floor Framing Plan",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-301.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-302",
+    "title": "Roof Framing Plan & Connector Map",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-302.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-401",
+    "title": "Dormer Framing",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-401.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-501",
+    "title": "Rafter Cut Templates",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-501.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "S-601",
+    "title": "Connectors, Fastening & Details",
+    "group": "Structural",
+    "rev": "Rev B.1",
+    "file": "sheets/s-601.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "E-101",
+    "title": "Electrical Plans",
+    "group": "Electrical",
+    "rev": "Rev B.1",
+    "file": "sheets/e-101.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "E-201",
+    "title": "Electrical One-Line, Panel & Details",
+    "group": "Electrical",
+    "rev": "Rev B.1",
+    "file": "sheets/e-201.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "C-101",
+    "title": "Cut List (All Pieces)",
+    "group": "Cut List & BOM",
+    "rev": "Rev B.1",
+    "file": "sheets/c-101.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "C-102",
+    "title": "Lumber Order & Board-by-Board Cut Plan",
+    "group": "Cut List & BOM",
+    "rev": "Rev B.1",
+    "file": "sheets/c-102.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "LA-101",
+    "title": "Loft Access Options — Comparison",
+    "group": "Loft Options",
+    "rev": "Loft Options",
+    "file": "sheets/la-101.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "LA-102",
+    "title": "Option C — Code Stair Check (Rejected)",
+    "group": "Loft Options",
+    "rev": "Loft Options",
+    "file": "sheets/la-102.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "LA-201",
+    "title": "Option A — Folding Attic Ladder (Recommended)",
+    "group": "Loft Options",
+    "rev": "Loft Options",
+    "file": "sheets/la-201.webp",
+    "width": 3060,
+    "height": 1980
+  },
+  {
+    "id": "LA-301",
+    "title": "Option B — Site-Built Ship's Ladder",
+    "group": "Loft Options",
+    "rev": "Loft Options",
+    "file": "sheets/la-301.webp",
+    "width": 3060,
+    "height": 1980
+  }
+]
