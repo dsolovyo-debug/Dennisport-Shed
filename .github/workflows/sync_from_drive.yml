@@ -1,0 +1,74 @@
+name: Sync from Google Drive
+
+# Hub strategy (2026-12): Gemini drops site builds in Drive "Cape Shed Design / 01 Code" as
+# YYYY-MM-DD_Dennisport_Shed_site_vX.Y.Z.zip. This workflow takes the highest version (only if newer
+# than version.json), stamps the build, runs the safety guard and the behaviour tests, and only then
+# commits to main, which publishes GitHub Pages. A failed check stops the job before the commit,
+# so the live site stays as it was.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-drive
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Keep the live version (for the no-rollback check)
+        run: cp version.json "$RUNNER_TEMP/live_version.json"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install Drive client and headless Chromium
+        run: |
+          pip install --quiet google-api-python-client google-auth playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Sync the newest site build from Google Drive
+        id: sync
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+        run: python3 .github/scripts/sync_from_drive.py
+
+      - name: "Safety guard: files, links, sheets, review-log URL, kept fixes, no rollback, no secrets"
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 .github/scripts/shed_guard.py --previous "$RUNNER_TEMP/live_version.json"
+
+      - name: "Behaviour tests: notes, pins, sync, replies, author-only delete, Russian voice notes"
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          python3 tests/test_site.py
+          python3 tests/test_voice_lang.py
+
+      - name: Commit and push
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            v=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
+            git commit -m "Sync site v$v from Google Drive (safety guard and tests passed)" -m "$(git diff --cached --stat | tail -15)"
+            git push
+          fi
+
+      - name: Apps Script reminder
+        if: steps.sync.outputs.script_changed == 'true'
+        run: echo "::warning::apps-script/Code.gs changed in this drop. Redeploy it in the Family Review Log (Deploy > Manage deployments > Edit > New version) or the live web app keeps the old code."

@@ -853,6 +853,36 @@
     showToast('Hi ' + name + '! Pick a sheet ' + (window.innerWidth <= 980 ? 'with the Sheets button' : 'on the left') + ' and start marking up.');
   }
 
+  // --- About popup (top-left icon): version, build date, deploy time ---
+  function fmtEastern(d) {
+    try {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', year: 'numeric', month: 'short', day: 'numeric',
+        hour: 'numeric', minute: '2-digit'
+      }).format(d) + ' ET';
+    } catch (e) { return d.toISOString(); }
+  }
+
+  async function openAbout() {
+    $('aboutModal').classList.add('open');
+    $('aboutDrawings').textContent = (cfg.BATCH_REV || '') + ' • ' + state.sheets.length + ' sheets';
+    $('aboutNotes').textContent = activeWebhookUrl() ? "Dmitry's shared review log" : 'This device only (not connected)';
+    try {
+      const res = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const info = await res.json();
+      $('aboutVersion').textContent = 'v' + String(info.version || '?');
+      $('aboutBuilt').textContent = info.built_iso ? fmtEastern(new Date(info.built_iso)) : String(info.built || '—');
+      // GitHub Pages sends Last-Modified = when this build was published.
+      const lm = res.headers.get('Last-Modified');
+      $('aboutDeployed').textContent = lm ? fmtEastern(new Date(lm)) : 'not available';
+    } catch (e) {
+      $('aboutVersion').textContent = 'unknown';
+      $('aboutBuilt').textContent = '—';
+      $('aboutDeployed').textContent = 'not available (offline?)';
+    }
+  }
+
   // --- Voice Dictation (Web Speech API) ---
   function defaultSpeechLang() {
     try {
@@ -1075,6 +1105,9 @@
       $('syncModal').classList.add('open');
     });
     $('btnCloseModal').addEventListener('click', () => $('syncModal').classList.remove('open'));
+    $('btnAbout').addEventListener('click', openAbout);
+    $('btnCloseAbout').addEventListener('click', () => $('aboutModal').classList.remove('open'));
+    $('aboutModal').addEventListener('click', (e) => { if (e.target === $('aboutModal')) $('aboutModal').classList.remove('open'); });
     $('btnHelp').addEventListener('click', () => openWelcome(true));
     $('btnWelcomeStart').addEventListener('click', closeWelcome);
     $('welcomeOther').addEventListener('input', () => {

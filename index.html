@@ -7,12 +7,13 @@
   <meta name="theme-color" content="#1e293b" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232563eb%27/%3E%3Cpath d=%27M6 16 16 7l10 9v9H6z%27 fill=%27%23fff%27/%3E%3Crect x=%2713%27 y=%2718%27 width=%276%27 height=%277%27 fill=%27%232563eb%27/%3E%3C/svg%3E" />
   <title>26 Edwards Rd Shed — Family Drawing Review</title>
-  <link rel="stylesheet" href="styles.css?v=2026-12-05a" />
+  <link rel="stylesheet" href="styles.css?v=2.2.0-202612051236" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
+        <button class="app-icon" id="btnAbout" type="button" title="About this site (version, build and deploy time)" aria-label="About this site"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M6 16 16 7l10 9v9H6z" fill="#fff"/><rect x="13" y="18" width="6" height="7" fill="#2563eb"/></svg></button>
         <button class="btn btn-sm mobile-only" id="btnToggleSheets" aria-label="Sheets">Sheets</button>
         <div class="brand-badge">REV B.1</div>
         <div class="brand-text">
@@ -163,6 +164,29 @@
     </div>
   </div>
 
+  <!-- About (top-left icon) -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="modal about">
+      <div class="about-head">
+        <span class="about-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M6 16 16 7l10 9v9H6z" fill="#fff"/><rect x="13" y="18" width="6" height="7" fill="#2563eb"/></svg></span>
+        <div>
+          <h3>26 Edwards Rd Shed — Family Drawing Review</h3>
+          <p class="about-sub">Markups and notes on the shed drawings</p>
+        </div>
+      </div>
+      <dl class="about-list">
+        <dt>Version</dt><dd id="aboutVersion">—</dd>
+        <dt>Build date</dt><dd id="aboutBuilt">—</dd>
+        <dt>Deployed</dt><dd id="aboutDeployed">—</dd>
+        <dt>Drawings</dt><dd id="aboutDrawings">—</dd>
+        <dt>Notes go to</dt><dd id="aboutNotes">—</dd>
+      </dl>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btnCloseAbout" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Welcome / how-to -->
   <div class="modal-backdrop" id="welcomeModal">
     <div class="modal welcome">
@@ -186,7 +210,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="config.js?v=2026-12-05a"></script>
-  <script src="app.js?v=2026-12-05a"></script>
+  <script src="config.js?v=2.2.0-202612051236"></script>
+  <script src="app.js?v=2.2.0-202612051236"></script>
 </body>
 </html>

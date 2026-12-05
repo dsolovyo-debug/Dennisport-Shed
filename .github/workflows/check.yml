@@ -1,0 +1,45 @@
+name: Check site
+
+# Runs the safety guard and the behaviour tests on every push to main (e.g. Claude's direct
+# commits). GitHub Pages publishes the push either way; a red run here means the commit needs
+# a fix right away. Drive drops are checked before they are committed (Sync from Google Drive).
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - name: Version before this push (for the no-rollback check)
+        run: git show HEAD~1:version.json > "$RUNNER_TEMP/prev_version.json" 2>/dev/null || echo '{"version":"0.0.0"}' > "$RUNNER_TEMP/prev_version.json"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install headless Chromium
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Safety guard
+        run: python3 .github/scripts/shed_guard.py --previous "$RUNNER_TEMP/prev_version.json"
+
+      - name: Behaviour tests
+        run: |
+          python3 tests/test_site.py
+          python3 tests/test_voice_lang.py
