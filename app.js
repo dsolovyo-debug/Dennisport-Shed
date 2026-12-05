@@ -8,6 +8,8 @@
   const STORAGE_MINE_KEY = 'shed_review_mine_v2';
   const STORAGE_DEVICE_KEY = 'shed_review_device_v2';
   const STORAGE_WELCOME_KEY = 'shed_review_welcomed_v2';
+  const STORAGE_SPEECH_LANG_KEY = 'shed_review_speech_lang_v1';
+  const SPEECH_LANGS = { 'en-US': 'English', 'ru-RU': 'Русский' };
   const TYPES = ['pin', 'box', 'highlight', 'none'];
   const CATEGORIES = ['Question', 'Change Request', 'Looks Good', 'Note'];
   const safeType = (t) => (TYPES.indexOf(t) >= 0 ? t : 'none');
@@ -852,14 +854,44 @@
   }
 
   // --- Voice Dictation (Web Speech API) ---
+  function defaultSpeechLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE_SPEECH_LANG_KEY);
+      if (saved && SPEECH_LANGS[saved]) return saved;
+    } catch (e) {}
+    const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+    return /(^|,)ru/.test(langs) ? 'ru-RU' : 'en-US';
+  }
+
+  function renderSpeechLang() {
+    document.querySelectorAll('#speechLangRow .choice-pill').forEach((p) => {
+      p.classList.toggle('active', p.dataset.lang === state.speechLang);
+    });
+  }
+
   function setupSpeech() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const btn = $('btnMic');
+    state.speechLang = defaultSpeechLang();
+    renderSpeechLang();
+    document.querySelectorAll('#speechLangRow .choice-pill').forEach((p) => {
+      p.addEventListener('click', () => {
+        if (!SPEECH_LANGS[p.dataset.lang]) return;
+        state.speechLang = p.dataset.lang;
+        try { localStorage.setItem(STORAGE_SPEECH_LANG_KEY, state.speechLang); } catch (e) {}
+        renderSpeechLang();
+        if (state.isRecording && state.recognition) {
+          try { state.recognition.stop(); } catch (e) {}
+          showToast(SPEECH_LANGS[state.speechLang] + ' — tap the microphone again.');
+        }
+      });
+    });
     if (!SR) {
+      $('speechLangRow').style.display = 'none';
       $('micLabel').textContent = 'Use Keyboard Mic or Type';
       btn.addEventListener('click', () => {
         $('commentInput').focus();
-        showToast('Tap the microphone key on your phone keyboard to dictate.');
+        showToast('Tap the microphone key on your phone keyboard to dictate. To speak Russian, switch the keyboard to Russian first.');
       });
       return;
     }
@@ -867,7 +899,6 @@
     const rec = new SR();
     rec.continuous = true;
     rec.interimResults = true;
-    rec.lang = 'en-US';
     state.recognition = rec;
 
     rec.onstart = () => {
@@ -875,7 +906,7 @@
       state.speechBaseText = $('commentInput').value.trim();
       btn.classList.add('recording');
       $('micIcon').textContent = '⏹';
-      $('micLabel').textContent = 'Listening... Tap to Stop';
+      $('micLabel').textContent = (rec.lang === 'ru-RU' ? 'Слушаю… нажмите, чтобы остановить' : 'Listening... Tap to Stop');
     };
 
     rec.onresult = (e) => {
@@ -911,6 +942,7 @@
       if (state.isRecording) {
         rec.stop();
       } else {
+        rec.lang = state.speechLang || 'en-US';
         try { rec.start(); } catch (e) {}
       }
     });
@@ -1064,7 +1096,7 @@
       const rows = state.comments.map((c) => [
         c.id, c.timestamp, c.batchRev, c.sheetId, c.markupNum || '', c.markupType, c.reviewer, c.category, c.text, c.status, c.response
       ].map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
-      downloadBlob('26_edwards_rd_review_comments.csv', 'text/csv', [header.join(',')].concat(rows).join('\n'));
+      downloadBlob('26_edwards_rd_review_comments.csv', 'text/csv;charset=utf-8', '\uFEFF' + [header.join(',')].concat(rows).join('\n'));
     });
 
     window.addEventListener('resize', fitSheetToViewport);

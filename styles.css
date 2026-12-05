@@ -758,3 +758,7 @@ html, body {
   .toast { top: 58px; bottom: auto; left: 10px; right: 10px; transform: translateY(-8px); }
   .toast.show { transform: translateY(0); }
 }
+
+.lang-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.lang-row .lang-label { font-size: 12px; color: var(--muted, #94a3b8); margin-right: 2px; }
+.lang-row .choice-pill { padding: 5px 12px; }
